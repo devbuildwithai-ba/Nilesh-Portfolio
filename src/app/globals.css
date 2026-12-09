@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-primary: #0A0F1D;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-cobalt: #2563EB;
+  --accent-cobalt-light: #EFF6FF;
+  --border-light: #E2E8F0;
+}
+
+@theme inline {
+  --color-canvas: #FFFFFF;
+  --color-subtle: #F8FAFC;
+  --color-primary-text: #0A0F1D;
+  --color-cobalt: #2563EB;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #0A0F1D;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0A0F1D;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.025em;
+  color: #0A0F1D;
+}
+
+/* Subtle dot canvas background */
+.bg-subtle-pattern {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#CBD5E1 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+/* Azim Mirza Inspired Elevation & Hover States */
+.card-clean {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px 0 rgba(10, 15, 29, 0.03), 0 1px 2px -1px rgba(10, 15, 29, 0.03);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-clean:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 20px 40px -15px rgba(10, 15, 29, 0.08), 0 4px 6px -2px rgba(10, 15, 29, 0.02);
+  transform: translateY(-2px);
+}
+
+/* Typography Gradient */
+.text-gradient-cobalt {
+  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 60%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Floating animation utilities */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatDelay {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: floatDelay 5s ease-in-out infinite;
+}
+
+/* Glowing outline for badges */
+.badge-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.badge-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: sheen 6s infinite;
+}
+
+@keyframes sheen {
+  0% { left: -100%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* Scrollbar Minimal */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
